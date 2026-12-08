@@ -24,7 +24,7 @@
     min-height: 32px;
     margin-left: 12px;
     padding: 0 8px;
-    font-size: 12px;
+    font-size: 10px;
 }
 
 .connection {
@@ -39,7 +39,7 @@
 }
 
 .connection h3 {
-    font-size: 17px;
+    font-size: 15px;
     color: var(--green);
 }
 
@@ -76,5 +76,5 @@
 }
 
 .tile.selected {
-    border-image-source: url("/images/ui/plate-success.png");
+    border-image-source: url("/images/ui/x3/plate-success.png");
 }

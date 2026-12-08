@@ -53,7 +53,7 @@ export default function ChallengeList({challenges, lang}) {
 
         <section className="stack">
             <label className="plate stack" style={{gap: 8}}>
-                <span className="mc">Search</span>
+                <span className="mc" style={{fontSize: 20}}>Search</span>
                 <input className="input" type="search" placeholder="Name, description or tag (e.g. FREE)" maxLength={40}
                        value={filter} onChange={e => updateFilter(e.target.value)}/>
             </label>

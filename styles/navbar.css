@@ -18,7 +18,7 @@
     gap: 14px;
     color: var(--text);
     text-decoration: none;
-    font-size: 24px;
+    font-size: 25px;
 }
 
 .nav-brand:hover {
@@ -52,8 +52,7 @@
     background: none;
     border: 0;
     color: var(--text);
-    font: 17px/1 "Minecraft", monospace;
-    -webkit-font-smoothing: none;
+    font: 20px/1 "Minecraft", monospace;
     text-shadow: 2px 2px 0 var(--ink);
     text-decoration: none;
     cursor: pointer;
@@ -73,11 +72,11 @@
 }
 
 .chevron {
-    width: 14px;
-    height: 10px;
-    background: url("/images/ui/i-down.png") center / 14px 10px no-repeat;
+    flex: none;
+    width: 18px;
+    height: 12px;
+    background: url("/images/ui/i-down.png") center / 18px 12px no-repeat;
     image-rendering: pixelated;
-    filter: invert(1);
     transition: transform 0.15s;
 }
 
@@ -118,6 +117,10 @@ li.open > .dropdown {
     font-weight: 500;
 }
 
+.drop-item.mc {
+    font-size: 20px;
+}
+
 .drop-item:hover, .drop-item.current {
     background: var(--deep);
     color: var(--green);
@@ -139,7 +142,7 @@ li.open > .dropdown {
 
 .drop-label {
     margin: 10px 12px 4px;
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: 1px;
     color: var(--muted);
 }

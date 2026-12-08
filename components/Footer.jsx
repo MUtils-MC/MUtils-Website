@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
     return <footer className="floor">
         <div className="plate">
-            <span className="mc">© {new Date().getFullYear()} MUtils</span>
+            <span className="mc" style={{fontSize: 20}}>© {new Date().getFullYear()} MUtils</span>
             <nav aria-label="Footer">
                 <Link href="/legal/privacy">Privacy</Link>
                 <Link href="/legal/imprint">Imprint</Link>

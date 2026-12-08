@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
 
 @font-face {
     font-family: "Minecraft";
@@ -43,6 +43,7 @@ body {
     font-size: 18px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, p, ul, ol, figure {
@@ -69,9 +70,15 @@ code, .code {
 .mc {
     font-family: "Minecraft", monospace;
     font-weight: normal;
-    -webkit-font-smoothing: none;
     text-shadow: 2px 2px 0 var(--ink);
-    letter-spacing: 0.02em;
+}
+
+:where(h2).mc {
+    font-size: 25px;
+}
+
+:where(h3).mc {
+    font-size: 20px;
 }
 
 .pixel {
@@ -85,29 +92,29 @@ code, .code {
 /* Sprite frames (nine-slice, 3x) */
 .plate, .plate-success, .plate-warn, .plate-critical {
     border: 15px solid transparent;
-    border-image: url("/images/ui/plate-normal.png") 5 / 15px stretch;
+    border-image: url("/images/ui/x3/plate-normal.png") 15 / 15px stretch;
     background: var(--plate) padding-box;
     image-rendering: pixelated;
     padding: 10px 14px;
 }
 
 .plate-success {
-    border-image-source: url("/images/ui/plate-success.png");
+    border-image-source: url("/images/ui/x3/plate-success.png");
 }
 
 .plate-warn {
-    border-image-source: url("/images/ui/plate-warn.png");
+    border-image-source: url("/images/ui/x3/plate-warn.png");
 }
 
 .plate-critical {
-    border-image-source: url("/images/ui/plate-critical.png");
+    border-image-source: url("/images/ui/x3/plate-critical.png");
     background-color: #3A1A2B;
 }
 
 .socket {
     display: block;
     border: 3px solid transparent;
-    border-image: url("/images/ui/plate-socket.png") 1 / 3px stretch;
+    border-image: url("/images/ui/x3/plate-socket.png") 3 / 3px stretch;
     background: var(--deep) padding-box;
     image-rendering: pixelated;
     padding: 3px;
@@ -128,30 +135,27 @@ code, .code {
     padding: 2px 18px;
     border: solid transparent;
     border-width: 12px 9px 9px;
-    border-image: url("/images/ui/btn.png") 4 3 3 / 12px 9px 9px stretch;
+    border-image: url("/images/ui/x3/btn.png") 12 9 9 / 12px 9px 9px repeat;
     image-rendering: pixelated;
     background: var(--plate) padding-box;
     color: var(--text);
-    font: 17px/1.2 "Minecraft", monospace;
-    -webkit-font-smoothing: none;
+    font: 15px/1.2 "Minecraft", monospace;
     text-shadow: 2px 2px 0 var(--ink);
     text-decoration: none;
     cursor: pointer;
 }
 
 .btn:hover, .btn:focus-visible {
-    border-image-source: url("/images/ui/btn-hi.png");
+    border-image-source: url("/images/ui/x3/btn-hi.png");
     background-color: var(--raise);
     color: var(--text);
 }
 
 .btn.primary {
-    min-height: 60px;
-    padding: 0 20px;
+    padding: 0 12px;
     border-width: 15px;
-    border-image: url("/images/ui/plate-success.png") 5 / 15px stretch;
+    border-image: url("/images/ui/x3/plate-success.png") 15 / 15px stretch;
     background-color: var(--plate);
-    font-size: 19px;
 }
 
 .btn.primary:hover {
@@ -171,7 +175,7 @@ code, .code {
     align-self: flex-start;
     padding: 8px 14px 6px;
     background: rgba(23, 18, 31, 0.9);
-    font-size: 38px;
+    font-size: 40px;
     line-height: 1.1;
     text-shadow: 3px 3px 0 var(--ink);
 }
@@ -179,8 +183,7 @@ code, .code {
 .tag {
     display: inline-block;
     padding: 3px 8px;
-    font: 14px/1.3 "Minecraft", monospace;
-    -webkit-font-smoothing: none;
+    font: 15px/1.3 "Minecraft", monospace;
     color: var(--text);
     box-shadow: inset 0 0 0 2px var(--edge);
 }
@@ -285,7 +288,7 @@ code, .code {
 }
 
 .card:hover {
-    border-image-source: url("/images/ui/plate-success.png");
+    border-image-source: url("/images/ui/x3/plate-success.png");
     transform: translateY(-4px);
     color: var(--text);
 }
@@ -316,7 +319,7 @@ code, .code {
 }
 
 .card h3 {
-    font-size: 22px;
+    font-size: 20px;
 }
 
 .card p {
@@ -341,7 +344,7 @@ code, .code {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text);
 }
 
@@ -351,6 +354,7 @@ code, .code {
 
 .arrow {
     display: inline-block;
+    flex: none;
     width: 12px;
     height: 16px;
     background: url("/images/ui/i-right.png") center / 12px 16px no-repeat;
@@ -452,7 +456,7 @@ code, .code {
 
 .docs-main h3 {
     margin-bottom: 12px;
-    font-size: 22px;
+    font-size: 20px;
 }
 
 .steps {
@@ -475,7 +479,7 @@ code, .code {
     content: counter(list-item);
     display: block;
     margin-bottom: 6px;
-    font-family: "Minecraft", monospace;
+    font: 15px "Minecraft", monospace;
     color: var(--green);
 }
 
@@ -686,7 +690,7 @@ textarea.input {
 }
 
 .tile h3 {
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.3;
 }
 
@@ -740,7 +744,7 @@ button.tile {
 .perk-mark {
     flex: none;
     width: 20px;
-    font-family: "Minecraft", monospace;
+    font: 15px/1.6 "Minecraft", monospace;
 }
 
 .perk-mark.yes {
@@ -757,7 +761,7 @@ button.tile {
 
 @media (max-width: 640px) {
     .label {
-        font-size: 29px;
+        font-size: 30px;
     }
 
     .entry-body {

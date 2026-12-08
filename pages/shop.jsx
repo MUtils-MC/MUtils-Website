@@ -18,7 +18,7 @@ const tiers = [
 
 function Tier({tier}) {
     return <div className={(tier.best ? "plate-success" : "plate") + " shop-item"}>
-        <h2 className="mc" style={{textAlign: "center", fontSize: 22}}>{tier.name}</h2>
+        <h2 className="mc" style={{textAlign: "center", fontSize: 20}}>{tier.name}</h2>
         <img src={tier.image} alt=""/>
         <ul className="perks">
             {perks.map(([name, desc], i) => <li key={name}>
