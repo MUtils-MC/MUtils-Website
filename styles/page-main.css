@@ -93,6 +93,10 @@
     overflow: hidden;
 }
 
+.hero:has(.hero-content img) {
+    height: 744px;
+}
+
 .hero-bg {
     position: absolute;
     inset: -12% 0;
@@ -231,6 +235,10 @@
 @media (max-width: 640px) {
     .hero {
         height: 560px;
+    }
+
+    .hero:has(.hero-content img) {
+        height: 624px;
     }
 
     .hero-content {
