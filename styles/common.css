@@ -95,11 +95,15 @@ code, .code {
     color: var(--muted);
 }
 
-/* Sprite frames (nine-slice, 3x) */
+/* Sprite frames (nine-slice, 3x); fill reaches 2px under the border to hide subpixel seams */
+.plate, .plate-success, .plate-warn, .plate-critical, .socket, .btn, .popup-content {
+    background: linear-gradient(var(--fill), var(--fill)) -2px -2px / calc(100% + 4px) calc(100% + 4px) no-repeat padding-box border-box;
+}
+
 .plate, .plate-success, .plate-warn, .plate-critical {
     border: 15px solid transparent;
     border-image: url("/images/ui/x3/plate-normal.png") 15 / 15px stretch;
-    background: var(--plate) padding-box;
+    --fill: var(--plate);
     image-rendering: pixelated;
     padding: 10px 14px;
 }
@@ -114,14 +118,14 @@ code, .code {
 
 .plate-critical {
     border-image-source: url("/images/ui/x3/plate-critical.png");
-    background-color: #3A1A2B;
+    --fill: #3A1A2B;
 }
 
 .socket {
     display: block;
     border: 3px solid transparent;
     border-image: url("/images/ui/x3/plate-socket.png") 3 / 3px stretch;
-    background: var(--deep) padding-box;
+    --fill: var(--deep);
     image-rendering: pixelated;
     padding: 3px;
 }
@@ -143,7 +147,7 @@ code, .code {
     border-width: 12px 9px 9px;
     border-image: url("/images/ui/x3/btn.png") 12 9 9 / 12px 9px 9px repeat;
     image-rendering: pixelated;
-    background: var(--plate) padding-box;
+    --fill: var(--plate);
     color: var(--text);
     font: 15px/1.2 "Minecraft", monospace;
     text-shadow: 2px 2px 0 var(--ink);
@@ -153,7 +157,7 @@ code, .code {
 
 .btn:hover, .btn:focus-visible {
     border-image-source: url("/images/ui/x3/btn-hi.png");
-    background-color: var(--raise);
+    --fill: var(--raise);
     color: var(--text);
 }
 
@@ -161,7 +165,7 @@ code, .code {
     padding: 0 12px;
     border-width: 15px;
     border-image: url("/images/ui/x3/plate-success.png") 15 / 15px stretch;
-    background-color: var(--plate);
+    --fill: var(--plate);
 }
 
 .btn.primary:hover {

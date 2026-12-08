@@ -9,7 +9,7 @@
     margin: auto;
     border: 15px solid transparent;
     border-image: url("/images/ui/x3/plate-normal.png") 15 / 15px stretch;
-    background: var(--plate) padding-box;
+    --fill: var(--plate);
     image-rendering: pixelated;
     padding: 8px 12px;
     color: var(--text);
