@@ -62,6 +62,40 @@ export default class ProfileManager {
         })
     }
 
+    async getRanks() {
+        let res = await fetch(url + "/account/ranks/get", {
+            headers: this.getHeaders()
+        })
+        return await res.json()
+    }
+
+    async getGiftInfo() {
+        let res = await fetch(url + "/account/ranks/gifts", {
+            headers: this.getHeaders()
+        })
+        return await res.json()
+    }
+
+    async giftLite(email) {
+        return this.rankRequest("/account/ranks/gift", {"Email": email})
+    }
+
+    async grantRank(email, type, days) {
+        return this.rankRequest("/account/ranks/grant", {"Email": email, "Type": type, "Days": days || "never"})
+    }
+
+    async rankRequest(path, headers) {
+        try {
+            let res = await fetch(url + path, {
+                method: "POST",
+                headers: {...this.getHeaders(), ...headers},
+            })
+            return await res.json()
+        } catch (e) {
+            return {success: false, message: "Request failed, try again later"}
+        }
+    }
+
     async setMCName(name) {
         let res = await fetch(url + "/account/update-mc", {
             headers: {...this.getHeaders(), "name": name},

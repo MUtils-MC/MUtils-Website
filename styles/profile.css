@@ -78,3 +78,18 @@
 .tile.selected {
     border-image-source: url("/images/ui/x3/plate-success.png");
 }
+
+.rank-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.modal .success {
+    color: var(--green);
+}
