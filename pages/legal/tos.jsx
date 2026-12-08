@@ -5,8 +5,10 @@ function Tos() {
     return <Layout title="Terms Of Service" description="Terms of service for MUtils websites, mods, plugins and Premium.">
             <div className="legal">
                 <div className="plate prose">
-                    By using the MUtils products or API you agree to the following terms of service.<br/>
-                    In the following, the term "Minecraft" is equated with the game "Minecraft: Java Edition" and the term "IP" is equated with a IPv4 and IPv6 address. Any content of the MUtils project is only for the game "Minecraft: Java Edition".
+                    <div>
+                        By using the MUtils products or API you agree to the following terms of service.<br/>
+                        In the following, the term "Minecraft" is equated with the game "Minecraft: Java Edition" and the term "IP" is equated with a IPv4 and IPv6 address. Any content of the MUtils project is only for the game "Minecraft: Java Edition".
+                    </div>
                 </div>
             </div>
 
