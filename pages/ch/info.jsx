@@ -1,173 +1,105 @@
 import React, {useEffect, useState} from "react";
-import {scrollEffect} from "../../components/Effects";
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import Footer from "../../components/Footer";
-import ImageButton from "../../components/ImageButton";
-import {CommandPart, Select, Spoiler} from "../../components/TextBox";
-import {httpGetAsync} from "../../components/WebAccess";
+import Link from "next/link";
+import Layout from "../../components/Layout";
+import ProjectIntro from "../../components/ProjectIntro";
+import Showcase from "../../components/Showcase";
+import {Args, Command, DocsNav} from "../../components/Docs";
+import {byId} from "../../components/projects";
 
-function Addons() {
-    const [infoBody, setInfoBody] = useState({"mchallengePreviewYT": "https://www.youtube.com/embed/dQpM0Lkeh5c"})
-    useEffect(scrollEffect)
+const project = byId("challenge")
+const dataUrl = "https://raw.githubusercontent.com/MUtils-MC/MUtils-Website/master/custom-data/content-links.json"
 
-    const dataUrl = "https://raw.githubusercontent.com/MUtils-MC/MUtils-Website/master/custom-data/content-links.json"
+export default function ChallengeInfo() {
+    const [trailer, setTrailer] = useState("https://www.youtube.com/embed/dQpM0Lkeh5c")
+
     useEffect(() => {
-        httpGetAsync(dataUrl, (response) => {
-            try {
-                setInfoBody(JSON.parse(response))
-                console.log(JSON.parse(response))
-            } catch (e) {
-                console.error("Failed to fetch data from " + dataUrl + "! Please contact the support")
-            }
-        })
+        fetch(dataUrl).then(r => r.json()).then(d => d.mchallengePreviewYT && setTrailer(d.mchallengePreviewYT)).catch(() => {})
     }, [])
 
-    return <>
-        <Navbar current="/ch/info" highlight="Content "/>
-        <TopScreen title="Challenge"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    MChallenge is an excellent tool for players who want to take their experience to the next level and makes sure to provide hours of entertainment for players of all skill
-                    levels.<br/>
-                    From fun and easy modifications, over stunning world changes to hard challenges. You can find everything!
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
-            </div>
+    return <Layout title="Challenges" project={project} feature="geode">
+        <ProjectIntro project={project} title="Hours of fun for every skill level" extra={<>
+            <Link className="btn" href="/ch/list">All challenges</Link>
+        </>}>
+            <p>From fun and easy modifications, over stunning world changes to hard challenges, you can find everything.
+                Each challenge is a separate game modification with plenty of options, and all common challenges are free to use.</p>
+        </ProjectIntro>
 
-            <div className="text-image-box scroller scroller-wait">
-                <ImageButton bg="/images/banner/challenge-banner.webp" to="/ch/list" name="Challenges"/>
-                <ImageButton bg="/images/banner/workshop.webp" to="/ch/addons" name="Addons"/>
-            </div>
+        <Showcase src="/images/projects/challenge/mlg.webp" alt="MLG challenge in game" kicker="In game" title="Classics like MLG">
+            <p>Survive random MLGs, mirror worlds, item decay and dozens more. Browse <Link href="/ch/list">all challenges</Link> with
+                their tags to find the right one.</p>
+        </Showcase>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text slim">
-                    <div>
-                        <span style={{fontWeight: 'bold'}}>Watch our latest update trailer!<br/></span>
-                        <div className="iframe-container">
-                            <iframe src={infoBody.mchallengePreviewYT + "?vq=hd1080&rel=0&color=white"} title="" frameBorder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+        <Showcase reverse src="/images/projects/challenge/chunk-decay.webp" alt="Chunk decay challenge" kicker="World changes" title="Watch the world fall apart">
+            <p>World challenges like Chunk Decay, Chunk Flattener or Chunk Breaker change the map itself while you play.</p>
+        </Showcase>
+
+        <Showcase kicker="Trailer" title="Latest update" media={<div className="socket video">
+            <iframe src={trailer + "?rel=0"} title="MChallenge trailer" loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>
+        </div>}>
+            <p>See what is new in the latest MChallenge update.</p>
+        </Showcase>
+
+        <section className="stack" id="docs">
+            <h2 className="mc label">Documentation</h2>
+            <div className="docs">
+                <DocsNav items={[["commands", "Commands"], ["rules", "Game rules"]]}/>
+                <div className="docs-main">
+                    <div id="commands" className="plate">
+                        <h3 className="mc">Commands</h3>
+                        <div className="entries">
+                            <Command open title="Challenge (main command)" cmd="/challenge [<action>|settings]" perm="mutils.challenge">
+                                <p>Manage, toggle and set up challenges. Without arguments it opens the setup menu.</p>
+                                <Args rows={[
+                                    ["start", "Start all selected modifications"],
+                                    ["stop", "Stop all active modifications (removes temp data)"],
+                                    ["pause", "Pause all active modifications (keeps temp data)"],
+                                    ["resume", "Resume all paused modifications"],
+                                    ["login", "Connect your account to activate premium features (requires key)"],
+                                    ["settings language", "Change the display language"],
+                                    ["settings debug", "Toggle debug mode for support"],
+                                ]}/>
+                                <p><a href="https://translate.mutils.net" target="_blank" rel="noopener noreferrer">Help us translate MUtils</a></p>
+                            </Command>
+                            <Command title="Position" cmd="/position <set|remove|get|reset> [<name>]" perm="global">
+                                <p>Mark positions in your worlds to save them for later. <code>reset</code> removes all entries and
+                                    needs <code>mutils.position.reset</code>.</p>
+                            </Command>
+                            <Command title="Backpack" cmd="/backpack [<player>|setup]" perm="global">
+                                <p>Save and share items in a global or personal backpack with changeable size.</p>
+                                <Args rows={[
+                                    ["<player>", "Open the personal backpack of another player (command.backpack.other)"],
+                                    ["setup global", "Switch between global and personal mode"],
+                                    ["setup size", "Change the size of all backpacks (items are kept)"],
+                                    ["setup reset", "Clear all backpacks (mutils.backpack.setup)"],
+                                ]}/>
+                            </Command>
+                            <Command title="Invsee" cmd="/invsee <player>" perm="mutils.invsee">
+                                <p>Look into the live inventory of other players and modify it.</p>
+                            </Command>
+                            <Command title="Hide & show" cmd="/hide [<players>] · /show [<players>]" perm="mutils.hide">
+                                <p>Hide yourself or others from other players, even outside spectator mode. Without target it applies to you.</p>
+                            </Command>
+                            <Command title="Heal" cmd="/heal [<players>]" perm="mutils.heal">
+                                <p>Heal and feed yourself or other players.</p>
+                            </Command>
+                            <Command title="Reset" cmd="/reset" perm="mutils.reset">
+                                <p>Deletes all loaded worlds and recreates the three base dimensions randomly. The server restarts once.</p>
+                            </Command>
                         </div>
+                    </div>
+
+                    <div id="rules" className="plate prose">
+                        <h3 className="mc">Custom game rules</h3>
+                        <p>Toggle them with <code>/rule &lt;rule&gt; &lt;value&gt;</code>.</p>
+                        <Args head={["Rule", "Effect"]} rows={[
+                            ["Hearts in tab", "Show the health of all players in the tab list"],
+                            ["Toggle PvP", "Quickly toggle damage between players"],
+                            ["Fancy Chat", "Modern join, quit and chat messages"],
+                        ]}/>
                     </div>
                 </div>
             </div>
-
-            <div className="docs-box">
-                <h2>MUtils Commands & Utilities</h2><br/>
-                <Spoiler title="Challenge Command (main command)"
-                         desc="MChallenge main command. Manage, toggle and setup challenges and more"
-                         cmd="/challenge [<action>, settings]"
-                         perm="mutils.challenge"
-                >
-                <CommandPart part="*no action*">
-                        <Select>{"Open the setup menu to toggle and modify modifications"}</Select>
-                    </CommandPart>
-                    <CommandPart part="[<action>]">
-                        <Select>{"start - Start all selected modifications"}</Select>
-                        <Select>{"stop - Stop all active modifications (remove temp data)"}</Select>
-                        <Select>{"pause - Pause all active modifications (keep temp data)"}</Select>
-                        <Select>{"resume - Resume all paused modifications"}</Select>
-                        <Select>{"login - Connect your account to activate premium features (requires key)"}</Select>
-                    </CommandPart>
-                    <CommandPart part="settings">
-                        <Select>{"language - Change the display language (currently providing 4 langs)"}</Select>
-                        <a href="https://translate.mutils.net" className="text-link" target="_blank">Help us translating MUtils</a>
-                        <Select>{"debug - If you need support it sometimes help us to toggle on debug mode for more information"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Position Command"
-                         desc="Mark certain positions in your worlds to save them for later purpose."
-                         cmd="/position <param> [<name>]"
-                         perm="global"
-                >
-                    <CommandPart part="<param>">
-                        <Select>{"set - Create a new entry at your current position"}</Select>
-                        <Select>{"remove - Remove an entry by name"}</Select>
-                        <Select>{"get - Prints an entry in chat by name"}</Select>
-                        <Select>{"reset - Removes all entries (mutils.position.reset)"}</Select>
-                    </CommandPart>
-                    <CommandPart part="[<name>]">
-                        <Select>{"Possible argument representing the position name"}</Select>
-                        <Select>{"- Used by set, remove, get"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Backpack Command"
-                         desc="Save and share items in a global or personal backpack with changeable sizes."
-                         cmd="/backpack [<player>, setup]"
-                         perm="global"
-                >
-                    <CommandPart part="[<player>]">
-                        <Select>{"Optional argument representing the player targets name"}</Select>
-                        <Select>{"- Used to access others personal backpack (command.backpack.other)"}</Select>
-                    </CommandPart>
-                    <CommandPart part="[setup]">
-                        <Select>{"global - Switch between global and personal mode"}</Select>
-                        <Select>{"size - Changes the size of all private and the global backpack (items kept saved)"}</Select>
-                        <Select>{"reset - Clears all private and the global backpack"}</Select>
-                        <Select>{"- Admin setup (mutils.backpack.setup)"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Invsee Command"
-                         desc="Look into the live inventory of other players and modify it."
-                         cmd="/invsee <player>"
-                         perm="mutils.invsee"
-                >
-                    <CommandPart part="<player>">
-                        <Select>{"Argument representing the target players name"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Hide/Show Command"
-                         desc="Hide yourself (or others) from other players even outside of the spectator mode. Used in various challenges, you can invert the effect by using /show."
-                         cmd="/hide [<players>] & /show [<players>]"
-                         perm="mutils.hide"
-                >
-                    <CommandPart part="[<player>]">
-                        <Select>{"Optional argument representing the player target/s"}</Select>
-                        <Select>{"The command executor is the target if no target is provided"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Heal Command"
-                         desc="A simple command to heal and feed yourself and/or other players."
-                         cmd="/heal [<players>]"
-                         perm="mutils.heal"
-                >
-                    <CommandPart part="[<players>]">
-                        <Select>{"Optional argument representing the player target/s"}</Select>
-                        <Select>{"The command executor is the target if no target is provided"}</Select>
-                    </CommandPart>
-                </Spoiler>
-
-                <Spoiler title="Reset Command"
-                         desc="Deletes all loaded worlds on the server and recreate the three base dimensions randomly. To do so the server will restart once due to minecraft's limitations"
-                         cmd="/reset"
-                         perm="mutils.reset"
-                >
-                </Spoiler>
-            </div>
-            <div className="docs-box">
-                <h2>Custom Game Rules</h2><br/>
-                <div style={{padding: '0.5rem 0 0.5rem 0'}}>
-                    <Select>MChallenge contains some handy game rules to quickly advance your server to your needs! All custom game rules can be toggled with the following command:</Select>
-                </div>
-                <div style={{backgroundColor: '#1d1f20', padding: '.3rem', borderRadius: '10px', color: '#68B85D'}}>
-                    <Select>{"/rule <rule> <value>"}</Select><br/>
-                </div>
-                <div style={{padding: '0.5rem 0 0 1rem'}}>
-                    <li>Hearts in tab ⇒ Display health of all players in the tablist (hearts or number)</li>
-                    <li>Toggle PvP ⇒ Quickly toggle the ability to damage other players</li>
-                    <li>Fancy Chat ⇒ Upgrade the boring vanilla join/quit/chat messages with a modern style</li>
-                    <li>More coming soon...</li>
-                </div>
-            </div>
-        </div>
-        <Footer/>
-    </>
+        </section>
+    </Layout>
 }
-
-export default Addons

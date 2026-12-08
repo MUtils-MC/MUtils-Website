@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import LoginDataCache from "../../components/auth/LoginDataCache";
+import Meta from "../../components/Meta";
 
 function LogOut() {
     const { push } = useRouter()
@@ -18,6 +19,7 @@ function LogOut() {
     }, []);
 
     return <>
+        <Meta title="MUtils · Log out" noindex/>
         <span style={{color:"white"}}>Logging out...</span>
     </>
 }

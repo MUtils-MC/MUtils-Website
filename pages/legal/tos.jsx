@@ -1,26 +1,17 @@
-import React, {useEffect} from "react";
-import {scrollEffect} from "../../components/Effects";
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import Footer from "../../components/Footer";
+import React from "react";
+import Layout from "../../components/Layout";
 
 function Tos() {
-    useEffect(scrollEffect);
-
-    return <>
-        <Navbar current="/legal/tos" />
-        <TopScreen title="Terms Of Service"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+    return <Layout title="Terms Of Service" description="Terms of service for MUtils websites, mods, plugins and Premium.">
+            <div className="legal">
+                <div className="plate prose">
                     By using the MUtils products or API you agree to the following terms of service.<br/>
                     In the following, the term "Minecraft" is equated with the game "Minecraft: Java Edition" and the term "IP" is equated with a IPv4 and IPv6 address. Any content of the MUtils project is only for the game "Minecraft: Java Edition".
                 </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png" />
             </div>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+            <div className="legal">
+                <div className="plate prose">
                     <div>
                         <b>Article 1: Distribution</b><br/>
                         The use and modification of the source code of all modifications from the MUtils project is allowed in a personal context. Selling any content of the MUtils project in any form
@@ -46,9 +37,7 @@ function Tos() {
                     </div>
                 </div>
             </div>
-        </div>
-        <Footer/>
-    </>
+    </Layout>
 }
 
 export default Tos

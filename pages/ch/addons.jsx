@@ -1,66 +1,30 @@
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import React, {useEffect, useState} from "react";
-import Footer from "../../components/Footer";
-import {scrollEffect} from "../../components/Effects";
-import {httpGetAsync} from "../../components/WebAccess";
-import DisplayBox from "../../components/DisplayBox";
+import React from "react";
+import Layout from "../../components/Layout";
 import AddonBox from "../../components/AddonBox";
+import {byId} from "../../components/projects";
 
-const addonsData = "https://raw.githubusercontent.com/MUtils-MC/MUtils-Website/master/custom-data/mchallenge-addons.json"
+const addonsUrl = "https://raw.githubusercontent.com/MUtils-MC/MUtils-Website/master/custom-data/mchallenge-addons.json"
+const ext = {target: "_blank", rel: "noopener noreferrer"}
 
-function Addons() {
-    const [addonsPanel, setAddonsPanel] = useState([])
-    useEffect(scrollEffect)
-
-    useEffect(() => {
-        httpGetAsync(addonsData, (body) => {
-            setAddonsPanel(JSON.parse(body))
-            console.log(JSON.parse(body))
-        })
-    }, [])
-
-    function generateAddonPanels(data) {
-        if (!data) {
-            return (<DisplayBox/>)
-        }
-        return data.map((addon) => {
-            const name = addon["name"] || "Unknown Name"
-            const desc = addon["description"] || "Unknown Description"
-            const image = addon["image"] || ""
-            const tags = addon["tags"] || []
-            const version = addon["version"] || {"from": "1.18", "to": "1.19.4"}
-            const authors = addon["authors"] || "Unknown"
-
-            return (<AddonBox name={name} desc={desc} tags={tags} authors={authors} downloads={addon["downloads"]}
-                              version={version} img={image} loader={"Paper"} banner={addon["banner"]}/>)
-        })
+export async function getStaticProps() {
+    try {
+        return {props: {addons: await fetch(addonsUrl).then(r => r.json())}, revalidate: 3600}
+    } catch {
+        return {props: {addons: []}, revalidate: 60}
     }
-
-
-    return <>
-        <Navbar current="/ch/addons" highlight="Content "/>
-        <TopScreen title="Addons"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <div>
-                        <span>Browse through all available MChallenge addons to add new user made challenges or mods to MUtils!<br/>
-                            You can create your own addons by using our </span>
-                        <a href="https://github.com/MUtils-MC/MChallenge-Addon" className="text-link" target="_blank">MChallenge API template</a>
-                        <span> and open a ticket on our </span>
-                        <a href="https://dc.mutils.net" className="text-link" target="_blank">Discord server</a>
-                        <span> to submit it. Using addons come with no warranty to work like expected!</span>
-                    </div>
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/mc/Mira_Website_Icon.png"/>
-            </div>
-            <div className="display-grid">
-                {generateAddonPanels(addonsPanel)}
-            </div>
-        </div>
-        <Footer/>
-    </>
 }
 
-export default Addons
+export default function Addons({addons}) {
+    return <Layout title="Addons" description="Community made MChallenge addons that add new user made challenges to MUtils. Create your own with the MChallenge API template." project={byId("challenge")} feature="geode">
+        <section className="plate prose">
+            <h2 className="mc">Community challenges</h2>
+            <p>Browse all MChallenge addons to add user made challenges to MUtils. Create your own with
+                the <a href="https://github.com/MUtils-MC/MChallenge-Addon" {...ext}>MChallenge API template</a> and open a ticket on
+                our <a href="https://dc.mutils.net" {...ext}>Discord server</a> to submit it. Addons come with no warranty.</p>
+        </section>
+        <div className="grid">
+            {addons.map(a => <AddonBox key={a.name} name={a.name || "Unknown name"} desc={a.description || "No description"} tags={a.tags}
+                                       authors={a.authors} downloads={a.downloads} version={a.version} img={a.image} loader="Paper" banner={a.banner}/>)}
+        </div>
+    </Layout>
+}

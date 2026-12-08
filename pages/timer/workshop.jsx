@@ -1,43 +1,16 @@
-import React, {useEffect, useState} from "react";
-import {scrollEffect} from "../../components/Effects";
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import Footer from "../../components/Footer";
-import {httpGetAsync} from "../../components/WebAccess";
+import React from "react";
+import Link from "next/link";
+import Layout from "../../components/Layout";
+import {byId} from "../../components/projects";
 
-function Addons() {
-    const [infoBody, setInfoBody] = useState({"mchallengePreviewYT": "https://www.youtube.com/embed/dQpM0Lkeh5c"})
-    useEffect(scrollEffect)
-
-    const dataUrl = "https://raw.githubusercontent.com/MUtils-MC/MUtils-Website/master/custom-data/content-links.json"
-    useEffect(() => {
-        httpGetAsync(dataUrl, (response) => {
-            try {
-                setInfoBody(JSON.parse(response))
-                console.log(JSON.parse(response))
-            } catch (e) {
-                console.error("Failed to fetch data from " + dataUrl + "! Please contact the support")
-            }
-        })
-    }, [])
-
-    return <>
-        <Navbar current="/ch/info" highlight="Content "/>
-        <TopScreen title="Workshop"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <span>
-                        The MTimer workshop is currently in testing and not yet released.
-                        We do our bests to get it ready in near future!<br/>
-                        <b>Coming Soon™</b>
-                    </span>
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
+export default function Workshop() {
+    return <Layout title="Workshop" description="The MTimer design workshop to upload and download custom timer designs. Currently in testing and not released yet." project={byId("timer")} feature="deepdark">
+        <section className="plate-warn row" style={{alignItems: "center"}}>
+            <div className="prose grow">
+                <h2 className="mc">Coming soon</h2>
+                <p>The MTimer workshop is in testing and not released yet. We do our best to get it ready soon.</p>
             </div>
-        </div>
-        <Footer/>
-    </>
+            <Link className="btn" href="/timer">Back to Timer</Link>
+        </section>
+    </Layout>
 }
-
-export default Addons

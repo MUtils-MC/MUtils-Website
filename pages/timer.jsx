@@ -1,89 +1,112 @@
-import {scrollEffect} from "../components/Effects";
-import Navbar from "../components/Navbar";
-import TopScreen from "../components/TopScreen";
-import React, {useEffect} from "react";
-import Footer from "../components/Footer";
-import ImageButton, {ImageButtonLink} from "../components/ImageButton";
-import {CommandPart, Select, Spoiler} from "../components/TextBox";
+import React from "react";
+import Link from "next/link";
+import Layout from "../components/Layout";
+import ProjectIntro from "../components/ProjectIntro";
+import Showcase from "../components/Showcase";
+import {Args, Command, DocsNav} from "../components/Docs";
+import {byId} from "../components/projects";
 
-function Timer() {
-    useEffect(scrollEffect);
+const project = byId("timer")
+const designs = [
+    ["design-1.webp", "Basic design with dynamic prefix and suffix"],
+    ["design-2.webp", "Galaxy style with smooth gradient transitions"],
+    ["design-3.webp", "Rainbow colors with flicker effect"],
+]
+const formats = [
+    ["90", "90 seconds"],
+    ["1:30", "1 minute 30 seconds"],
+    ["1:30:00", "1 hour 30 minutes"],
+    ["1h 30m", "Units d, h, m, s, also without spaces like 5m3s"],
+    ["-5m", "Negative, with add it subtracts 5 minutes"],
+]
 
-    return <>
-        <Navbar current="/timer" highlight="Content "/>
-        <TopScreen title="Timer"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    MTimer adds a fully customizable timer to your game!<br/>
-                    Choose between tons of option to create the perfect timer for every moment.
-                    Change the direction, toggle goals for automated stops and starts (Player/Boss Death, Empty Server, ...) or even stop the time on milliseconds¹.<br/>
-                    Additionally advanced rules can be activated to freeze the world on timer pause, auto spectate players after death, instant respawns and much more!
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/Timer.webp"/>
-            </div>
+export default function Timer() {
+    return <Layout title="Timer" project={project} feature="deepdark">
+        <ProjectIntro project={project} title="Your timer, your rules"
+                      extra={<Link className="btn" href="/timer/workshop">Design Workshop</Link>}>
+            <p>Timer adds a fully customizable timer to your game. Change the direction, set goals that stop or start it
+                automatically (player or boss death, empty server, …) and track time down to the millisecond.</p>
+            <p>Rules go further: freeze the world while paused, put players in spectator after death, respawn instantly and more.
+                Every player can also run a personal timer next to the global one.</p>
+        </ProjectIntro>
 
-            <div className="text-image-box scroller scroller-wait">
-                <ImageButtonLink bg="/images/banner/timer-banner.webp" to="https://modrinth.com/project/timer" target="_blank" name="Download"/>
-                <ImageButton bg="/images/banner/workshop.webp" to="/timer/workshop" name="Workshop"/>
-            </div>
+        <Showcase src="/images/projects/timer/menu.webp" alt="Timer settings menu with live preview" kicker="In game" title="Set it all up in one menu">
+            <p>Run <code>/timer</code> and change direction, goals, rules and design in a menu with live preview. No config files needed.</p>
+        </Showcase>
 
-            <div className="text-image-box scroller scroller-wait">
-                <img className="box-image right" alt="MUtils Logo" src="/images/icons/configure.webp"/>
-                <div className="box-text">
-                    <div>
-                        <span>You want your own custom Timer Design?<br/>
-                    MTimer brings a full design editor from simple colors to complex animations and configurations! The creator is powered by </span>
-                        <a href={"https://webui.advntr.dev/"} className="text-link" target={"_blank"}>MiniMessage</a>
-                        <span> to make styling as easy as possible.
-                    Share your own designs in our public Library with all other players or browse through them.</span>
+        <Showcase reverse kicker="Designs" title="From plain to animated" media={designs.map(([file, caption]) =>
+            <figure key={file} className="stack" style={{gap: 8}}>
+                <span className="socket" style={{background: "#100C16"}}><img className="pixel" src={"/images/projects/timer/" + file} alt={caption} loading="lazy"/></span>
+                <figcaption className="caption">{caption}</figcaption>
+            </figure>)}>
+            <p>The design editor goes from simple colors to gradients and animations, powered
+                by <a href="https://webui.advntr.dev/" target="_blank" rel="noopener noreferrer">MiniMessage</a>. Share designs in the
+                public Workshop or grab one from other players.</p>
+        </Showcase>
+
+        <section className="stack" id="docs">
+            <h2 className="mc label">Documentation</h2>
+            <div className="docs">
+                <DocsNav items={[["start", "Getting started"], ["commands", "Commands"], ["formats", "Time formats"], ["permissions", "Permissions"]]}/>
+                <div className="docs-main">
+                    <div id="start" className="plate">
+                        <h3 className="mc">Getting started</h3>
+                        <ol className="steps">
+                            <li>Download the jar from Modrinth.</li>
+                            <li>Put it into the <code>plugins</code> folder of your server.</li>
+                            <li>Restart the server and run <code>/timer</code>.</li>
+                        </ol>
+                    </div>
+
+                    <div id="commands" className="plate">
+                        <h3 className="mc">Commands</h3>
+                        <p className="muted" style={{marginBottom: 12, fontSize: 15}}>Commands tagged <span className="tag personal">PERSONAL</span> also
+                            work as <code>/ptimer …</code> for your own timer. While the global timer runs, personal timers are shown on top of it.</p>
+                        <div className="entries">
+                            <Command title="Open settings" cmd="/timer" scope="both" perm="mutils.command.timer">
+                                <p>Opens the menu to change direction, goals, rules, design and more. Personal timers have no rules or goals.</p>
+                            </Command>
+                            <Command title="Resume or pause" cmd="/timer resume|pause" scope="both" perm="mutils.command.timer">
+                                <p>Starts or pauses the timer. Pausing can affect the world, depending on the active rules. <code>start</code> works as alias for resume.</p>
+                            </Command>
+                            <Command title="Reset" cmd="/timer reset" scope="both" perm="mutils.command.timer">
+                                <p>Sets the time back to zero.</p>
+                            </Command>
+                            <Command open title="Get or change time" cmd="/timer time get|set|add <time>" scope="both" perm="mutils.command.timer">
+                                <p>Shows the current time, or sets it / adds to it without opening the menu, e.g. <code>/timer time add -5m</code>.
+                                    See <a href="#formats">Time formats</a>.</p>
+                            </Command>
+                            <Command title="Show or hide" cmd="/timer visible <true|false>" scope="both" perm="mutils.command.timer">
+                                <p>Hides the timer display without stopping it.</p>
+                            </Command>
+                            <Command title="Count direction" cmd="/timer direction <up|down>" scope="both" perm="mutils.command.timer">
+                                <p>Counts up like a stopwatch or down like a countdown.</p>
+                            </Command>
+                            <Command title="Switch design" cmd="/timer design <name>" scope="both" perm="mutils.command.timer">
+                                <p>Applies a saved design by name or id. Tab completion lists all designs.</p>
+                            </Command>
+                            <Command title="Set a rule" cmd="/timer rule <rule> <value>" scope="global" perm="mutils.command.timer">
+                                <p>Changes a rule directly, e.g. <code>punishment</code> to <code>OFF</code>, <code>KICK</code> or <code>BAN</code>. Only for the global timer.</p>
+                            </Command>
+                        </div>
+                    </div>
+
+                    <div className="row">
+                        <div id="formats" className="plate" style={{flex: "1 1 320px", minWidth: 0}}>
+                            <h3 className="mc">Time formats</h3>
+                            <Args head={["Input", "Means"]} rows={formats}/>
+                        </div>
+                        <div id="permissions" className="plate-warn" style={{flex: "1 1 320px", minWidth: 0}}>
+                            <h3 className="mc">Permissions</h3>
+                            <Args head={["Permission", "Grants"]} rows={[
+                                ["mutils.command.timer", "Global timer: menu and all commands"],
+                                ["mutils.command.ptimer", "Your own personal timer"],
+                                ["mutils.command.ptimer-others", "Open personal timers of other players"],
+                            ]}/>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div className="docs-box">
-                <h2>Commands & Permissions</h2><br/>
-                <span>Every command marked with <b>*</b> is usable for the global timer (/timer ...) and the personal timer (/ptimer ...)</span><br/>
-                Each player can have their own personal timer with individual settings. If the global timer is active, all personal timers will be overlayed<br/>
-                <Spoiler title="Settings GUI"
-                         desc="Opens the GUI to change all timer settings like direction, goals, rules, design and more."
-                         cmd="/timer [setup]"
-                         perm="mutils.command.timer"
-                />
-                <Spoiler title="Personal Settings GUI"
-                         desc="Opens the GUI to change all personal timer settings like direction, design and more. Personal timers does not have rules and goals."
-                         cmd="/ptimer [setup] [target]"
-                         perm="mutils.command.ptimer"
-                >
-                    <CommandPart part="[target]">
-                        <Select>{"Access timer from another player"}</Select>
-                        <Select>{"Extra permission: mutils.command.ptimer-others"}</Select>
-                    </CommandPart>
-                </Spoiler>
-                <Spoiler title="Change Timer Status *"
-                         desc="Resume or pause the timer. Pausing the timer can affect the world depending on the rules."
-                         cmd="/(p)timer <resume/pause>"
-                         perm="mutils.command.(p)timer"
-                />
-                <Spoiler title="Reset Time *"
-                         desc="Reset the current time to zero. If set to count down, the timer will start counting up afterwards."
-                         cmd="/(p)timer reset"
-                         perm="mutils.command.(p)timer"
-                />
-                <Spoiler title="Set Time *"
-                         desc="Set the time without needing to access the menu. The format supports suffixes like s, m, h, d and commas like 1.5h."
-                         cmd="/ptimer [setup] [target]"
-                         perm="mutils.command.ptimer"
-                >
-                    <CommandPart part="[target]">
-                        <Select>{"Access timer from another player"}</Select>
-                        <Select>{"Extra permission: mutils.command.ptimer-others"}</Select>
-                    </CommandPart>
-                </Spoiler>
-            </div>
-        </div>
-        <Footer/>
-    </>
+        </section>
+    </Layout>
 }
-
-export default Timer

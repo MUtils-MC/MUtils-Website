@@ -1,26 +1,17 @@
-import React, {useEffect} from "react";
-import {scrollEffect} from "../../components/Effects";
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import Footer from "../../components/Footer";
+import React from "react";
+import Layout from "../../components/Layout";
 
 function Privacy() {
-    useEffect(scrollEffect);
-
-    return <>
-        <Navbar current="/legal/imprint"/>
-        <TopScreen title="Privacy"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+    return <Layout title="Privacy" description="Privacy policy of MUtils: which data we process, why and what rights you have under the GDPR.">
+            <div className="legal">
+                <div className="plate prose">
                     In this whole document when being referred as "we" or "us", MUtils Project as a whole is meant with everybody responsible.<br/>
                     When referring to "personal data", your discord profile data (including a linked email address) is meant as well as any information you manually share with any of our services.
                 </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
             </div>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+            <div className="legal">
+                <div className="plate prose">
                     <span>
                     <h2>Privacy Policy</h2>
                     <p>Personal data (usually referred to just as "data" below) will only be processed by us to the
@@ -421,9 +412,7 @@ function Privacy() {
                         </span>
                 </div>
             </div>
-        </div>
-        <Footer/>
-    </>
+    </Layout>
 }
 
 export default Privacy

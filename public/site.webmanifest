@@ -1,0 +1,13 @@
+{
+  "name": "MUtils",
+  "short_name": "MUtils",
+  "description": "Minecraft mods and plugins: challenges, timer, Veinminer and world tools.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17121F",
+  "theme_color": "#4FE08A",
+  "icons": [
+    {"src": "/mutils100.png", "sizes": "100x100", "type": "image/png"},
+    {"src": "/mutils500.png", "sizes": "500x500", "type": "image/png"}
+  ]
+}

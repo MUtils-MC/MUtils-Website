@@ -1,53 +1,36 @@
-import {scrollEffect} from "../components/Effects";
-import Navbar from "../components/Navbar";
-import TopScreen from "../components/TopScreen";
-import Footer from "../components/Footer";
-import {useEffect} from "react";
-import ImageButton, {ImageButtonLink} from "../components/ImageButton";
+import React from "react";
 import Link from "next/link";
+import Layout from "../components/Layout";
+import Icon from "../components/Icon";
+import projects, {modrinthUrl} from "../components/projects";
 
-function Download() {
-    useEffect(scrollEffect);
+const ext = {target: "_blank", rel: "noopener noreferrer"}
 
-    return <>
-        <Navbar current="/download"/>
-        <TopScreen title="Download"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <span>
-                        {"MUtils is splittet into different modules to optimize it for every purpose!"}<br/>
-                        {"By downloading our modifications you agree to "}
-                        <a href="https://www.minecraft.net/en-us/eula" className="text-link" target="_blank">Minecraft's EULA</a>
-                        {" and to our "}
-                        <Link href="/legal/tos" className="text-link">Terms of Service</Link>
-                        {"!"}
-                    </span>
+export default function Download() {
+    return <Layout title="Download" description="Download MUtils Minecraft mods and plugins from Modrinth: Challenges, Timer, Veinminer, Show My World and Chunk Editor. Install only what you need." feature="geode">
+        <section className="plate prose">
+            <h2 className="mc">Pick your modules</h2>
+            <p>MUtils is split into separate modules, so you only install what you need. By downloading our modifications you agree
+                to <a href="https://www.minecraft.net/eula" {...ext}>Minecraft&apos;s EULA</a> and
+                our <Link href="/legal/tos">Terms of Service</Link>.</p>
+        </section>
+
+        <section className="stack">
+            {projects.map(p => <div key={p.id} className="plate download-row">
+                <Link href={p.href} className="download-link">
+                    <Icon project={p}/>
+                    <div className="info">
+                        <h2 className="mc">{p.name}</h2>
+                        <p className="muted" style={{fontSize: 17}}>{p.line}</p>
+                        <p className="muted" style={{fontSize: 15}}>{p.platforms.join(" · ")}</p>
+                    </div>
+                </Link>
+                <div className="actions">
+                    <a className="btn primary" href={modrinthUrl(p)} {...ext}>Modrinth</a>
+                    <a className="btn" href={p.github} {...ext}>GitHub</a>
+                    <Link className="btn" href={p.href}>Details</Link>
                 </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
-            </div>
-            <div className="display-grid-small">
-                {getDownloadGrid("challenge", "MUtils", "MChallenge")}
-                {getDownloadGrid("timer", "MUtils", "MTimer")}
-                {getDownloadGrid("veinminer", "Veinminer", "Veinminer")}
-                {getDownloadGrid("mweb", "MWeb", "MWeb")}
-                {getDownloadGrid("mlog", "MLog", "MLog")}
-                {getDownloadGrid("maptools", "MapTools", "Map Tools")}
-            </div>
-
-        </div>
-        <Footer/>
-    </>
+            </div>)}
+        </section>
+    </Layout>
 }
-
-function getDownloadGrid(modrinth, github, title) {
-    return <div>
-        <div className="section-header scroller scroller-wait">{title}</div>
-        <div className="display-grid-small scroller scroller-wait">
-            <ImageButtonLink bg="/images/banner/modrinth.webp" to={"https://modrinth.com/project/" + modrinth} target="_blank" name="Modrinth" scratch={true} slim={true}/>
-            <ImageButtonLink bg="/images/banner/github.webp" to={"https://github.com/MUtils-MC/" + github} target="_blank" name="Github" scratch={true} slim={true}/>
-        </div>
-    </div>
-}
-
-export default Download

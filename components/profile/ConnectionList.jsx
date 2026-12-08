@@ -1,97 +1,59 @@
-import React, {useState} from 'react';
-import {AiFillDelete, AiFillEdit} from "react-icons/ai";
-import Popup from "reactjs-popup";
+import React from "react";
 import Link from "next/link";
+import Popup from "reactjs-popup";
+import {AiFillDelete, AiFillEdit} from "react-icons/ai";
 
-const ConnectionList = ({connections, profileManager, update}) => {
-    console.debug(connections)
+function Connection({connection: c, profileManager, update}) {
+    return <div className="connection">
+        <div>
+            <h3 className="mc">{c.name ?? <i>Unnamed</i>}</h3>
+            <p>IP {c.ip} · created {new Date(c.created).toLocaleDateString("de-DE")}</p>
+        </div>
+        <div className="actions">
+            <Popup modal nested trigger={<button type="button" className="btn icon-btn" aria-label="Rename server"><AiFillEdit/></button>}>
+                {close => <div className="modal">
+                    <h2 className="mc">Rename server</h2>
+                    <p>The name helps you organize connections and is only visible on your dashboard.</p>
+                    <label className="stack" style={{gap: 6}}>
+                        <span>New name, then press Enter</span>
+                        <input className="input" autoFocus defaultValue={c.name} onKeyDown={e => {
+                            if (e.key !== "Enter" || e.target.value.length >= 64) return
+                            profileManager.renameConnection(c.ip, e.target.value).then(() => {
+                                close()
+                                update()
+                            })
+                        }}/>
+                    </label>
+                </div>}
+            </Popup>
+            <Popup modal nested trigger={<button type="button" className="btn icon-btn" aria-label="Delete server"><AiFillDelete/></button>}>
+                {close => <div className="modal">
+                    <h2 className="mc">Delete server</h2>
+                    <p>Delete {c.ip}{c.name && ` (${c.name})`}? All settings are reset and premium features become unavailable.
+                        You can only delete 3 connections per week.</p>
+                    <div className="actions">
+                        <button type="button" className="btn" onClick={close}>Cancel</button>
+                        <button type="button" className="btn" style={{color: "var(--red)"}} onClick={() => profileManager.deleteConnection(c.ip).then(() => {
+                            close()
+                            update()
+                        })}>Delete</button>
+                    </div>
+                </div>}
+            </Popup>
+        </div>
+    </div>
+}
 
-    function getName(connection) {
-        if (connection.name == null) return (<span style={{fontStyle: 'italic'}}>Unset</span>)
-        else return (<span style={{fontWeight: 'bold'}}>{connection.name}</span>)
-    }
-
-    function renderConnection(connection) {
-        return (
-            <div className="connection-card" key={connection.ip}>
-                <div>
-                    <h2>{connection.name}</h2>
-                    <p><span>IP ADDRESS</span> {connection.ip} <span className={"spacer"}/>
-                        <span>CREATED</span> {new Date(connection.created).toLocaleDateString("de-DE")}</p>
-                </div>
-                <div>
-                    <Popup trigger={<button className='connection-card-button'><AiFillEdit/></button>}
-                           modal nested
-                    >
-                        {close => (<div>
-                                <div style={{textAlign: 'center', fontWeight: 'bold', fontSize: '20px', borderBottom: 'snow 1px solid', paddingBottom: '5px'}}>Rename Server</div>
-                                <div style={{margin: '1rem'}}>• Renaming a server helps to organize your connections.<br/> The name is only visible on your dashboard and not on your server!</div>
-                                <div style={{margin: '1rem'}}><span>• Current Name: </span>{getName(connection)}</div>
-                                <div style={{display: 'flex', justifyContent: 'center'}}>
-                                    <input className="input-box" defaultValue={connection.name} onKeyDown={(e) => {
-                                        if (e.key === "Enter" || e.key === "Escape") {
-                                            const input = e.target.value
-                                            if (input.length >= 64) return
-                                            else profileManager.renameConnection(connection.ip, input).then(r => {
-                                                close()
-                                                update()
-                                            })
-                                        }
-                                    }}/>
-                                </div>
-                            </div>
-                        )}
-                    </Popup>
-
-                    <Popup trigger={<button className='connection-card-button'><AiFillDelete/></button>}
-                           modal nested
-                    >
-                        {close => (<div>
-                                <div style={{textAlign: 'center', fontWeight: 'bold', fontSize: '20px', borderBottom: 'snow 1px solid', paddingBottom: '5px'}}>Delete Server</div>
-                                <div style={{margin: '1rem'}}>• Do you really want to delete the following Server?<br/>
-                                    All settings will be resettet and all premium features become unavailable!<br/> Note: You can only delete 3 connections every week!
-                                </div>
-                                <div style={{margin: '1rem'}}>• {connection.ip} {connection.name && <span>({connection.name})</span>}</div>
-                                <div style={{display: 'flex', justifyContent: 'center'}}>
-                                    <button className="confirm-button" onClick={() => {
-                                        profileManager.deleteConnection(connection.ip).then(r => {
-                                            close()
-                                            update()
-                                        })
-                                    }}>Confirm
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-                    </Popup>
-                </div>
+export default function ConnectionList({connections: data, profileManager, update}) {
+    const connections = Array.isArray(data) ? data : []
+    return <section className="stack">
+        <h2 className="mc label">Connections</h2>
+        {connections.length === 0
+            ? <div className="plate prose">
+                <p>You don&apos;t have any connected servers. Use <code>/&lt;main-command&gt; login &lt;key&gt;</code> on your server to
+                    connect it. See the <Link href="/help">Q&amp;A</Link> for the right command, or get a license in
+                    the <Link href="/shop">shop</Link>.</p>
             </div>
-        );
-    }
-
-    function renderConnections() {
-        if (connections[0] == null) return (<div className="text-image-box" style={{marginTop: '-2rem', marginBottom: '3rem'}}>
-            <div className="box-text">
-                <span>You don't have any connected Servers! Use </span><span className="code-block">{"/<main-command> login <key>"}</span>
-                <span>{" on your server to connected it with MUtils! Look into our "}</span>
-                <Link href="/help" className="text-link">Q&A</Link>
-                <span>{" if you have troubles finding the right command."}<br/>If you don't have a licence yet to connect a server visit our </span>
-                <Link href="/shop" className="text-link">Shop</Link>
-                <span>{" to get one!"}</span>
-            </div>
-        </div>)
-        else return connections.map(i => renderConnection(i))
-    }
-
-    return (
-        <>
-            <div className="section-header" style={{marginBottom: '0.5rem'}}>Connections</div>
-            {/*<h2 className={"connection-header"}>Servers</h2>*/}
-            <div>
-                {renderConnections()}
-            </div>
-        </>
-    );
-};
-
-export default ConnectionList;
+            : <div className="plate entries">{connections.map(c => <Connection key={c.ip} connection={c} profileManager={profileManager} update={update}/>)}</div>}
+    </section>
+}

@@ -1,30 +1,19 @@
-import {useEffect, useState} from "react";
+import React from "react";
+import Link from "next/link";
 
-function footer() {
-
-    const [moveToTop, setMoveToTop] = useState(null);
-    useEffect(() => {
-        setMoveToTop(() => window.moveTo(0, 0))
-    }, [])
-
-    return <>
-        <div className="page-up">
-            <a href="#" onClick={moveToTop}>
-                <img className="arrow-up" src="/images/icons/arrow-up.png" width="62" sizes="62px"
-                     alt="Arrow pointing up"/>
-            </a>
-            <a href="#" onClick={moveToTop}>
-                <img className="arrow-up" src="/images/icons/arrow-up.png" width="62" sizes="62px"
-                     alt="Arrow pointing up"/>
-            </a>
+export default function Footer() {
+    return <footer className="floor">
+        <div className="plate">
+            <span className="mc">© {new Date().getFullYear()} MUtils</span>
+            <nav aria-label="Footer">
+                <Link href="/legal/privacy">Privacy</Link>
+                <Link href="/legal/imprint">Imprint</Link>
+                <Link href="/legal/tos">Terms of Service</Link>
+                <a href="https://modrinth.com/user/Miraculixx" target="_blank" rel="noopener noreferrer">Modrinth</a>
+                <a href="https://github.com/MUtils-MC" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://dc.mutils.net" target="_blank" rel="noopener noreferrer">Discord</a>
+            </nav>
+            <button type="button" className="btn" onClick={() => window.scrollTo({top: 0})}>Back to top</button>
         </div>
-        <div>
-            <div className="footer-transition"/>
-            <div className="footer">
-                <div className="text-block"><strong>MUtils - Copyright 2022 © All rights reserved<br/>⠀</strong></div>
-            </div>
-        </div>
-    </>
+    </footer>
 }
-
-export default footer;

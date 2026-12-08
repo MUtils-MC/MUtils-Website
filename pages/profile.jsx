@@ -1,128 +1,46 @@
-import {scrollEffect} from "../components/Effects";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import React, {useEffect, useState} from "react";
+import {useRouter} from "next/router";
+import Layout from "../components/Layout";
 import StyleList from "../components/profile/StyleList";
-import TopScreen from "../components/TopScreen";
-import {loadData} from "../components/auth/ReceiveData";
-import LoginDataCache from "../components/auth/LoginDataCache";
-import ProfileManager from "../components/profile/ProfileManager";
 import ConnectionList from "../components/profile/ConnectionList";
 import AccountInfo from "../components/profile/AccountInfo";
-import {useRouter} from "next/navigation";
+import ProfileManager from "../components/profile/ProfileManager";
+import LoginDataCache from "../components/auth/LoginDataCache";
+import useLogin, {avatarUrl} from "../components/auth/useLogin";
 
-function Downloads() {
-    const { push } = useRouter()
-
-    const [loggedIn, setLoggedIn] = useState(undefined);
-
-    const [profileManager, setProfileManager] = useState(undefined);
-    const [styles, setStyles] = useState({});
-    const [connections, setConnections] = useState({});
-    const [accountInfo, setAccountInfo] = useState({});
-
-
-    useEffect(() => {
-        const token = localStorage.getItem("dc_token")
-        if (token != null && token !== "null") {
-            if (LoginDataCache.avatar != null) setLoggedIn(true)
-            else loadData(token, () => {
-                setLoggedIn(true)
-            })
-        } else {
-            setLoggedIn(false)
-        }
-    }, []);
+export default function Profile() {
+    const router = useRouter()
+    const loggedIn = useLogin()
+    const [manager, setManager] = useState(null)
+    const [styles, setStyles] = useState(null)
+    const [connections, setConnections] = useState(null)
+    const [account, setAccount] = useState(null)
 
     useEffect(() => {
-        if (loggedIn) {
-            if (LoginDataCache.id === null) {
-                return
-            }
-            setProfileManager(new ProfileManager(LoginDataCache.key, LoginDataCache.id))
-        }
-    }, [loggedIn]);
+        if (loggedIn === false) router.push("/oauth/login")
+        if (loggedIn && LoginDataCache.id != null) setManager(new ProfileManager(LoginDataCache.key, LoginDataCache.id))
+    }, [loggedIn])
+
+    const fetchStyles = () => manager.getStyles().then(setStyles)
+    const fetchConnections = () => manager.getConnections().then(setConnections)
+    const fetchAccount = () => manager.getAccountInfo().then(setAccount)
 
     useEffect(() => {
-        if (profileManager === undefined) return
-
+        if (!manager) return
         fetchStyles()
         fetchConnections()
-        fetchAccountInfo()
-    }, [profileManager]);
+        fetchAccount()
+    }, [manager])
 
-    useEffect(scrollEffect);
+    const hero = <div className="profile-hero">
+        {loggedIn ? <>
+            <img src={avatarUrl()} alt=""/>
+            <h1 className="mc">Welcome, {LoginDataCache.username}</h1>
+        </> : <h1 className="mc">{loggedIn === false ? "Please log in" : "Loading…"}</h1>}
+    </div>
 
-    async function setStyle(type) {
-        const styles = await profileManager.setStyle(type)
-        fetchStyles()
-    }
-
-    async function fetchStyles() {
-        const fetchedStyles = await profileManager.getStyles()
-        setStyles(fetchedStyles)
-    }
-
-    async function fetchConnections() {
-        const fetchedConnections = await profileManager.getConnections()
-        setConnections(fetchedConnections)
-        console.debug(fetchedConnections)
-    }
-
-    async function fetchAccountInfo() {
-        const fetchedAccountInfo = await profileManager.getAccountInfo()
-        setAccountInfo(fetchedAccountInfo)
-        console.debug(fetchedAccountInfo)
-    }
-
-    function loader(value, children) {
-        function onError() {
-            push("/oauth/login")
-            return <h1 style={{color: "white"}}>Please log in</h1>
-        }
-        return (
-            value ?
-                children
-                :
-                value == undefined ?
-                    <h1 style={{color: "white"}}>Loading...</h1>
-                    : onError()
-        )
-    }
-
-    return <>
-        <Navbar current="/profile" highlight=""/>
-        <TopScreen title="Profile">
-            <div className="profile-hero-section">
-                {loader(loggedIn,
-                    <>
-                        <img className="profile-image"
-                             src={"https://cdn.discordapp.com/avatars/" + LoginDataCache.id + "/" + LoginDataCache.avatar}
-                             style={{boxShadow: '5px 5px 15px 4px #17171a', border: '2px solid snow'}}
-                        />
-
-                        <h1 style={{color: "white", fontSize: "2.5rem"}}>Welcome, {LoginDataCache.username}</h1>
-                    </>
-                )}
-            </div>
-        </TopScreen>
-
-        <div className="main-part">
-
-            <div className="profile-section">
-                {loader(accountInfo.key,
-                    <AccountInfo accountInfo={accountInfo} profileManager={profileManager} update={() => fetchAccountInfo()}/>
-                )}
-                {loader(1,
-                    <ConnectionList connections={connections} profileManager={profileManager} update={() => fetchConnections()}/>
-                )}
-                {loader(styles.selected,
-                    <StyleList colors={styles} onSelect={(i) => setStyle(i)}/>
-                )}
-            </div>
-        </div>
-        <Footer/>
-    </>
+    return <Layout title="Dashboard" noindex hero={hero}>
+        {account ? <AccountInfo accountInfo={account} profileManager={manager} update={fetchAccount}/> : <p className="plate">Loading account…</p>}
+        {connections && <ConnectionList connections={connections} profileManager={manager} update={fetchConnections}/>}
+    </Layout>
 }
-
-export default Downloads

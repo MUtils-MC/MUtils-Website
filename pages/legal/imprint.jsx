@@ -1,26 +1,17 @@
-import React, {useEffect} from "react";
-import {scrollEffect} from "../../components/Effects";
-import Navbar from "../../components/Navbar";
-import TopScreen from "../../components/TopScreen";
-import Footer from "../../components/Footer";
+import React from "react";
+import Layout from "../../components/Layout";
 
 function Imprint() {
-    useEffect(scrollEffect);
-
-    return <>
-        <Navbar current="/legal/imprint"/>
-        <TopScreen title="Imprint"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+    return <Layout title="Imprint" description="Imprint and legal contact information of MUtils.">
+            <div className="legal">
+                <div className="plate prose">
                     All information provided only are allowed to use for legal or security concerns!<br/>
                     Any abuse of the following information is strictly forbidden and will result in legal actions.
                 </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
             </div>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+            <div className="legal">
+                <div className="plate prose">
                     <span>
                     <h2>Privacy Policy</h2>
                     <p>Personal data (usually referred to just as "data" below) will only be processed by us to the
@@ -363,7 +354,7 @@ function Imprint() {
                     <p><a href="https://www.google.com/policies/technologies/ads/" target="_blank"
                           rel="noopener">https://www.google.com/policies/technologies/ads/</a>&nbsp;</p>
                     <p><a href="https://www.google.de/policies/privacy/privacy.jsx" target="_blank"
-                          rel="noopener">http://www.google.de/policies/privacy/</a></p>
+                          rel="noopener">https://www.google.de/policies/privacy/</a></p>
                     <p>in particular information on how you can prevent the use of your data.</p>
                     <h4>Google AdSense</h4>
                     <p>We use Google AdSense on our website to integrate advertisements. This is a service provided by
@@ -388,8 +379,8 @@ function Imprint() {
                 </div>
             </div>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
+            <div className="legal">
+                <div className="plate prose">
                     <div style={{userSelect: "text"}}>
                         <b>Contact</b><br/>
                         <div className="secure-image-container" style={{position: "relative", display: "inline-block"}}>
@@ -402,9 +393,7 @@ function Imprint() {
                     </div>
                 </div>
             </div>
-        </div>
-        <Footer/>
-    </>
+    </Layout>
 }
 
 export default Imprint

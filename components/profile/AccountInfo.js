@@ -1,77 +1,53 @@
-import React, {useState} from 'react';
-import {AiFillEye, AiFillEyeInvisible} from "react-icons/ai";
-import Link from "next/link";
+import React, {useState} from "react";
 import Popup from "reactjs-popup";
 
-const AccountInfo = ({accountInfo, profileManager, update}) => {
-
-    const [hideKey, setHideKey] = useState(true);
+export default function AccountInfo({accountInfo, profileManager, update}) {
+    const [hideKey, setHideKey] = useState(true)
     const [error, setError] = useState(false)
 
-    return <>
-        {accountInfo.mcUUID == null && <div className="text-image-box">
-            <Popup trigger={
-                <div className="box-text" style={{border: '2px solid red', boxShadow: '0 0 15px red', marginBottom: '-5rem'}}>
-                    <span>
-                        {"You didn't link your Minecraft account yet!"}<br/>
-                        {"Linking your MUtils-Account to a server only works with the connected Minecraft account. Click on this panel to link your account."}
-                    </span>
-                    <Link href="/discord" className="text-link"></Link>
-                </div>
-            } modal nested>
-                {close => (<div>
-                        <div style={{textAlign: 'center', fontWeight: 'bold', fontSize: '20px', borderBottom: 'snow 1px solid', paddingBottom: '5px'}}>Link Minecraft Account</div>
-                        <div style={{margin: '1rem'}}>• Link your Minecraft account to be able to use MUtils in Minecraft. After confirmation you can connect servers with your Minecraft Account with MUtils or use all premium features even in single player (needs Ultimate)</div>
-                        <div style={{margin: '1rem'}}>• Enter your Minecraft name<br/>• You can not change it afterwards</div>
-                        {error && <div style={{margin: '1rem', color: '#F08080'}}>• Invalid Minecraft Account!</div>}
-                        <div style={{display: 'flex', justifyContent: 'center'}}>
-                            <input className="input-box" autoFocus placeholder="Minecraft Name" onKeyDown={(e) => {
-                                if (e.key === "Enter") {
-                                    const input = e.target.value
-                                    if (input.length >= 64) return
-                                    else profileManager.setMCName(input).then(r => {
-                                        if (r) {
-                                            close()
-                                            update()
-                                        } else setError(true)
-                                    })
-                                }
-                            }}/>
-                        </div>
-                    </div>
-                )}
-            </Popup>
+    function submit(e, close) {
+        if (e.key !== "Enter") return
+        const name = e.target.value
+        if (name.length >= 64) return
+        profileManager.setMCName(name).then(ok => {
+            if (!ok) return setError(true)
+            close()
+            update()
+        })
+    }
 
-        </div>
-        }
-        <div className="account-info-box">
-            <div className="header">Account Information</div>
-            <table className={"account-info"}>
+    return <section className="stack">
+        <h2 className="mc label">Account</h2>
+        {accountInfo.mcUUID == null && <Popup modal nested trigger={
+            <button type="button" className="plate-critical prose" style={{textAlign: "left", font: "inherit", cursor: "pointer"}}>
+                <h3 className="mc">Minecraft account not linked</h3>
+                <p>Linking servers only works with a connected Minecraft account. Click here to link it.</p>
+            </button>
+        }>
+            {close => <div className="modal">
+                <h2 className="mc">Link Minecraft account</h2>
+                <p>Link your Minecraft account to use MUtils in Minecraft. Afterwards you can connect servers or use all premium
+                    features, even in single player (needs Ultimate). The name can not be changed later.</p>
+                {error && <p className="error">Invalid Minecraft account.</p>}
+                <label className="stack" style={{gap: 6}}>
+                    <span>Minecraft name, then press Enter</span>
+                    <input className="input" autoFocus onKeyDown={e => submit(e, close)}/>
+                </label>
+            </div>}
+        </Popup>}
+        <div className="plate table-wrap">
+            <table className="table account-table">
                 <tbody>
-                <tr>
-                    <td className={"table-name"} >Created</td>
-                    <td className={"table-value"}>{new Date(accountInfo.created).toLocaleDateString("de-DE")}</td>
-                </tr>
-                <tr>
-                    <td className={"table-name"}>DCID</td>
-                    <td className={"table-value"}>{accountInfo.dcID}</td>
-                </tr>
-                <tr>
-                    <td className={"table-name"}>Email</td>
-                    <td className={"table-value"}>{accountInfo.email}</td>
-                </tr>
-                <tr>
-                    <td className={"table-name"}>Key</td>
-                    <td className={"table-value"} style={{fontFamily: "monospace"}}>{hideKey ? "*****-*****-*****" : accountInfo.key}<button onClick={() => setHideKey(!hideKey)}>{hideKey ? <AiFillEye style={{fontSize: ".8rem"}}/> : <AiFillEyeInvisible style={{fontSize: ".8rem"}}/>}</button></td>
-                </tr>
-                <tr>
-                    <td className={"table-name"}>MCUUID</td>
-                    <td className={"table-value"}>{accountInfo.mcUUID}</td>
-                </tr>
+                <tr><td>Created</td><td>{new Date(accountInfo.created).toLocaleDateString("de-DE")}</td></tr>
+                <tr><td>Discord ID</td><td>{accountInfo.dcID}</td></tr>
+                <tr><td>Email</td><td>{accountInfo.email}</td></tr>
+                <tr><td>Key</td><td>
+                    <code>{hideKey ? "*****-*****-*****" : accountInfo.key}</code>
+                    <button type="button" className="btn key-toggle" onClick={() => setHideKey(!hideKey)}>{hideKey ? "Show" : "Hide"}</button>
+                </td></tr>
+                <tr><td>Minecraft UUID</td><td>{accountInfo.mcUUID ?? "Not linked"}</td></tr>
                 </tbody>
             </table>
         </div>
-    </>
-};
-
-export default AccountInfo;
+    </section>
+}

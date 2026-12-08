@@ -1,26 +1,16 @@
-import {scrollEffect} from "../components/Effects";
-import Navbar from "../components/Navbar";
-import TopScreen from "../components/TopScreen";
-import Footer from "../components/Footer";
-import {useEffect} from "react";
+import React from "react";
+import Link from "next/link";
+import Layout from "../components/Layout";
 
-function NotFound() {
-    useEffect(scrollEffect);
-
-    return <>
-        <Navbar current="/404" />
-        <TopScreen title="404"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    The MUtils website is currently in development. If you think something should be here, just come back in near future and probably you will find some stunning content!<br/>
-                    Meanwhile, simply step back or click on another link to come back to the content side.
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/peepers.webp" />
+export default function NotFound() {
+    return <Layout title="404" noindex>
+        <section className="plate-critical row" style={{alignItems: "center"}}>
+            <img src="/images/peepers.webp" alt="" style={{width: 120}}/>
+            <div className="prose grow" style={{flexBasis: 360}}>
+                <h2 className="mc">Nothing mined here</h2>
+                <p>This page does not exist (anymore). Go back or pick another page.</p>
             </div>
-        </div>
-        <Footer/>
-    </>
+            <Link className="btn" href="/overview">Overview</Link>
+        </section>
+    </Layout>
 }
-
-export default NotFound

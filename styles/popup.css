@@ -1,130 +1,135 @@
+.popup-overlay {
+    background: rgba(16, 12, 22, 0.7);
+    padding: 16px;
+    overflow-y: auto;
+}
 
 .popup-content {
+    width: min(560px, 100%);
     margin: auto;
-    background: #17171a;
-    width: 50%;
-    padding: 5px;
-    border-radius: 10px;
-    border: 1px solid snow;
-    color: snow;
+    border: 15px solid transparent;
+    border-image: url("/images/ui/plate-normal.png") 5 / 15px stretch;
+    background: var(--plate) padding-box;
+    image-rendering: pixelated;
+    image-rendering: pixelated;
+    padding: 8px 12px;
+    color: var(--text);
 }
 
-.popup-arrow {
-    color: rgb(255, 255, 255);
+.modal {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--muted);
 }
 
-[role='tooltip'].popup-content {
-    width: 200px;
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 0px 3px;
+.modal h2 {
+    font-size: 20px;
+    color: var(--text);
 }
 
-.popup-overlay {
-    background: rgba(0, 0, 0, 0.5);
+.modal .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
 }
 
-[data-popup='tooltip'].popup-overlay {
-    background: transparent;
+.modal .error {
+    color: var(--red);
 }
 
 .addons-content {
-    margin: auto;
-    background: #17171a;
-    width: 50%;
-    padding: 0;
-    border-radius: 10px;
-    border: 1px solid snow;
-    color: snow;
+    width: min(640px, 100%);
 }
 
 .addon-popup {
-    padding: 0;
-    overflow: hidden;
-    font-size: 12px;
-}
-
-.addon-popup > .banner {
-    width: 130%;
-    height: 5rem;
-    border-radius: 10px 0 10px 0;
-}
-
-.addon-popup > .logo {
-    width: 100px;
-    margin: -2rem 1rem 0 2rem;
-    padding: 0.3rem;
-    background-color: #3d3d3d;
-    border-radius: 15px;
-    border: 5px solid #17171a;
-}
-
-.addon-popup > .header {
-    /*border-bottom: 1px solid snow;*/
-    font-size: 22px;
-    font-weight: bold;
-    text-align: center;
-    padding-bottom: 1rem;
-}
-
-.addon-popup > .loader {
     display: flex;
-    margin: -4rem 0 0 8.5rem;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 15px;
 }
 
-.loader-icon {
-    width: 15px;
-    margin: 0 5px 0 0;
+.addon-popup .banner {
+    height: 64px;
+    margin: -8px -12px 0;
 }
 
-.addon-popup > .description {
-    padding: 5px 1rem 10px 1rem;
-    font-size: medium;
-    border-bottom: 1px solid snow;
-}
-
-.addon-popup > .tags {
+.addon-popup .head {
     display: flex;
-    padding: 1rem 1rem 0 1rem;
-    font-size: medium;
+    align-items: center;
+    gap: 14px;
+    margin-top: -40px;
 }
 
-.addon-popup > .downloads {
-    display: flex;
-    padding: 10px 5px;
-    justify-content: center;
+.addon-popup .head .socket {
+    background: var(--deep);
 }
 
-.download-button {
-    padding: 0.2rem 0.5rem 0.6rem 0.5rem;
-    margin: 0 1rem 0 1rem;
-    background-color: #3d3d3d;
-    border-radius: 13px;
-    border: 2px solid snow;
-    width: 150px;
-    transition: 0.2s;
+.addon-popup .head img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
 }
 
-.download-button:hover {
-    color: black;
-    background-color: #68b85d;
-    border: 2px solid #18b800;
+.addon-popup h2 {
+    margin-top: 32px;
+    font-size: 20px;
 }
 
-.addon-popup > .close {
-    cursor: pointer;
+.addon-popup dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.addon-popup dt {
+    color: var(--muted);
+}
+
+.addon-popup dd {
+    margin: 0;
+}
+
+.addon-popup .close {
     position: absolute;
-    display: block;
-    padding: 2px 5px;
-    line-height: 20px;
-    right: -10px;
-    top: -10px;
-    font-size: 24px;
-    color: snow;
-    background: #17171a;
-    border-radius: 18px;
-    border: 1px solid snow;
-    transition: 0.2s;
+    top: -6px;
+    right: -6px;
+    min-height: 40px;
+    width: 40px;
+    padding: 0;
 }
 
-.addon-popup > .close:hover {
-    color: #68b85d;
+.challenge-popup .preview {
+    display: block;
+    width: calc(100% + 24px);
+    max-height: 340px;
+    margin: -8px -12px 0;
+    object-fit: cover;
+    background: var(--deep);
+}
+
+.challenge-popup .head {
+    align-items: flex-end;
+}
+
+.challenge-popup .head h2 {
+    margin-top: 0;
+    padding-bottom: 6px;
+}
+
+.challenge-popup h3 {
+    font-size: 17px;
+    color: var(--text);
+}
+
+.challenge-popup .muted p {
+    margin: 0;
+}
+
+.challenge-popup .close {
+    z-index: 1;
 }

@@ -1,62 +1,39 @@
-import Navbar from "../components/Navbar"
-import TopScreen from "../components/TopScreen"
-import Footer from "../components/Footer"
-import React, {useEffect} from "react";
-import {scrollEffect} from "../components/Effects";
-import {Spoiler} from "../components/TextBox";
+import React from "react";
+import Layout from "../components/Layout";
+import {Command} from "../components/Docs";
 
-function Help() {
-    useEffect(scrollEffect);
+const ext = {target: "_blank", rel: "noopener noreferrer"}
+const faq = [
+    ["Installation", [
+        ["How do I install a Paper plugin?", <p key="p">You need a server. Download the jar from <a href="https://papermc.io" {...ext}>papermc.io</a>, put it in a folder and
+            create a <code>plugins</code> folder next to it with all plugins inside. Then create a start script
+            with <code>java -Xms1G -Xmx4G -jar server.jar</code> (replace server.jar with your Paper jar name) and run it.</p>],
+        ["How do I install a Fabric mod?", <p key="f">Fabric mods work on the client and on servers. On the client, open your Minecraft folder
+            (e.g. via Resource Packs → Open Pack Folder, then one folder up) and put the mods into the <code>mods</code> folder.</p>],
+    ]],
+    ["Premium", [
+        ["How do I enable Premium in MChallenge?", <p key="c">Join your server and enter <code>/ch login &lt;key&gt;</code>. Your key is in
+            your account dashboard. You need OP on your server (<code>/op &lt;name&gt;</code>).</p>],
+        ["How do I enable Premium in MTimer?", <p key="t">Join your server and enter <code>/timer login &lt;key&gt;</code>. Your key is in
+            your account dashboard. You need OP on your server.</p>],
+    ]],
+    ["Contributing", [
+        ["Can I contribute?", <p key="g">All MUtils modules are open source. Contribute features or fixes on <a href="https://github.com/MUtils-MC" {...ext}>GitHub</a> as
+            long as they follow the code style.</p>],
+        ["How can I support the project?", <p key="s">Buy MUtils Premium to unlock all premium features or leave a small donation.
+            Click Premium at the top.</p>],
+    ]],
+]
 
-    return <>
-        <Navbar current="/help" highlight="More "/>
-        <TopScreen title="Q&A"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <span>
-                        {"We try to cover the most common questions in this section."}<br/>
-                        {" If you need further help, please contact us at the "}
-                        <a href="https://dc.mutils.net" className="text-link" target="_blank">MCreate Discord</a>
-                        {" or ask the community there."}<br/>{"Click on the boxes below the question to see the answer."}
-                    </span>
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
-            </div>
-
-
-            <div className="docs-box">
-                <h3>Q: How do i install the plugins/mods?</h3><br/>
-                <Spoiler title="Paper Plugin"
-                         desc="First you need a server. Download the jar from papermc.io and put it in any folder. Create a folder named plugins inside your server folder and put all plugins inside. Finaly, you need to create a start script. Create a new txt and print in 'java -server -Xms1G -Xmx4G -jar server.jar'. Replace server.jar with your paper jar name. Now rename the file to start.bat (on Windows) and double click it."
-                />
-                <Spoiler title="Fabric Mod"
-                         desc="Fabric mods can be installed on the client and on a server. On client, open your minecraft folder by open your texturepacks and click on open texturepack folder. Navigate one folder back and enter the mod folder. Now you can dump all mods inside."
-                />
-            </div>
-            <div className="docs-box">
-                <h3>Q: How do i enable MUtils-Premium?</h3><br/>
-                <Spoiler title="MChallenge"
-                         desc="Join your server and enter /ch login <key>. You can find your key in your account panel. NOTE - You need op on your server (/op <your-name>)"
-                />
-                <Spoiler title="MTimer"
-                         desc="Join your server and enter /timer login <key>. You can find your key in your account panel. NOTE - You need op on your server (/op <your-name>)"
-                />
-            </div>
-            <div className="docs-box">
-                <h3>Q: Can i contribute to the project?</h3><br/>
-                <Spoiler title="GitHub"
-                         desc="All MUtils modules are 100% open source! You can contribute features or fixes at any time as long as they follow the code style - github.com/MUtils-MC"
-                />
-                <Spoiler title="Shop / Donation"
-                         desc="We spend countless hours to offer all of this content for you mainly free! You can either buy MUtils-Premium to support us and unlock all premium features or just give us a little donation :) Just click on Premium at the top"
-                />
-            </div>
-        </div>
-        <Footer/>
-    </>
+export default function Help() {
+    return <Layout title="Q&A" description="MUtils Q&A: how to install Paper plugins and Fabric mods, enable Premium in MChallenge and MTimer, contribute and support the project." feature="mineshaft">
+        <section className="plate prose">
+            <h2 className="mc">Common questions</h2>
+            <p>If you need further help, ask on our <a href="https://dc.mutils.net" {...ext}>Discord server</a>.</p>
+        </section>
+        {faq.map(([group, items]) => <section key={group} className="stack">
+            <h2 className="mc label">{group}</h2>
+            <div className="entries">{items.map(([q, a], i) => <Command key={q} title={q} open={i === 0}>{a}</Command>)}</div>
+        </section>)}
+    </Layout>
 }
-
-
-
-export default Help

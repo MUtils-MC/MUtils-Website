@@ -2,6 +2,7 @@ import {useEffect} from "react";
 import {useRouter} from "next/router";
 import LoginDataCache from "../../components/auth/LoginDataCache";
 import {loadData} from "../../components/auth/ReceiveData";
+import Meta from "../../components/Meta";
 
 
 Callback.getInitialProps = async ({ query }) => {
@@ -32,6 +33,7 @@ function Callback({token}) {
 
 
     return <>
+        <Meta title="MUtils · Log in" noindex/>
         <span style={{color: "white"}}>Processing response...</span>
     </>
 }

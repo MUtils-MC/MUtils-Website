@@ -1,54 +1,36 @@
-import Navbar from "../components/Navbar"
-import TopScreen from "../components/TopScreen"
-import Footer from "../components/Footer"
-import React, {useEffect} from "react";
-import {scrollEffect} from "../components/Effects";
-import ImageButton from "../components/ImageButton";
+import React from "react";
 import Link from "next/link";
+import Layout from "../components/Layout";
+import ProjectCard from "../components/ProjectCard";
+import projects from "../components/projects";
 
-function Overview() {
-    useEffect(scrollEffect);
+const groups = [["gameplay", "Gameplay"], ["world", "World tools"]]
 
-    return <>
-        <Navbar current="/overview" />
-        <TopScreen title="Overview"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    MUtils provides a variety of mods & plugins to improve your Minecraft experience!<br/>
-                    From gameplay changing enhancements or challenges to unique developer and admin tools, MUtils has something for everyone.<br/>
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/icons/mutils500.png"/>
+export default function Overview() {
+    return <Layout title="Overview" description="All MUtils Minecraft mods and plugins at a glance: Challenges, Timer, Veinminer, Show My World and Chunk Editor for Paper, Fabric and NeoForge." feature="mineshaft">
+        <section className="plate row" style={{alignItems: "center", gap: 28}}>
+            <img src="/images/icons/mutils500.png" alt="" style={{width: 88, height: 88}}/>
+            <div className="prose grow" style={{flexBasis: 420}}>
+                <h2 className="mc">One toolbox, many modules</h2>
+                <p>MUtils provides a variety of mods &amp; plugins to improve your Minecraft experience. From gameplay changing
+                    challenges to tools that help you manage and show off your worlds, every module works on its own.</p>
             </div>
-            <div className="section-header scroller scroller-wait">Gameplay</div>
-            <div className="display-grid scroller scroller-wait">
-                <ImageButton bg="/images/banner/challenge-banner.webp" to="/ch/info" name="Challenges" scratch={true}/>
-                <ImageButton bg="/images/banner/timer-banner.webp" to="/timer" name="Timer" scratch={true}/>
-                <ImageButton bg="/images/banner/veinminer.webp" to="/veinminer" name="Veinminer" scratch={true}/>
-            </div>
-            <div className="section-header scroller scroller-wait">Tools</div>
-            <div className="display-grid scroller scroller-wait">
-                <ImageButton bg="/images/banner/mweb.webp" to="/mweb" name="MWeb" scratch={true}/>
-                <ImageButton bg="/images/banner/maptools.webp" to="/maptools" name="Map Tools" scratch={true}/>
-                <ImageButton bg="/images/banner/mweb.webp" to="/mweb" name="MLog" scratch={true}/>
-            </div>
+        </section>
 
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <span>
-                        {"MUtils is split into different modules which can communicate together. Click on a logo to learn more about it!"}<br/>
-                        {"If you need help to install a module join our "}
-                        <Link href="/discord" className="text-link">Discord Server</Link>
-                        {" or check out the "}
-                        <Link href="/help" className="text-link">Q&A</Link>
-                    </span>
-                </div>
-                <img className="box-image" alt="MUtils Logo" src="/images/mc/command-block-white.webp"/>
+        {groups.map(([id, name]) => <section key={id} className="stack">
+            <h2 className="mc label">{name}</h2>
+            <div className="grid">{projects.filter(p => p.group === id).map(p => <ProjectCard key={p.id} project={p}/>)}</div>
+        </section>)}
+
+        <section className="plate row" style={{alignItems: "center", justifyContent: "space-between"}}>
+            <div className="prose" style={{flex: "1 1 380px"}}>
+                <h2 className="mc" style={{fontSize: 20}}>Need help installing a module?</h2>
+                <p>Every project page has setup steps, commands and permissions. Still stuck? Ask on Discord.</p>
             </div>
-        </div>
-        <Footer/>
-    </>
+            <div className="chips" style={{gap: 12}}>
+                <Link href="/help" className="btn">Q&amp;A</Link>
+                <a href="https://dc.mutils.net" className="btn" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+        </section>
+    </Layout>
 }
-
-
-export default Overview

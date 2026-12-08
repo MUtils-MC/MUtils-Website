@@ -1,144 +1,77 @@
-import {scrollEffect} from "../components/Effects";
-import Navbar from "../components/Navbar";
-import TopScreen from "../components/TopScreen";
-import React, {useEffect} from "react";
-import Popup from "reactjs-popup";
-import Footer from "../components/Footer";
+import React from "react";
 import Link from "next/link";
+import Layout from "../components/Layout";
+import {Command} from "../components/Docs";
 
-function Shop() {
-    useEffect(scrollEffect);
+const perks = [
+    ["Lifetime license", "A permanent license for your account"],
+    ["All Challenges", "Access to all challenges in MChallenge"],
+    ["Auto updater", "MUtils scans for updates and installs them on restart"],
+    ["Friend Gifting", "Gift MUtils Lite to 3 friends for 7 days (in discord /account gift)"],
+    ["Beta content", "Use beta content that may or may not be published"],
+    ["Extra support", "Most of the revenue flows directly into our servers"],
+]
+const tiers = [
+    {name: "MUtils Lite", image: "/images/icons/mutils-lite.png", kofi: "f018432bf2", has: 3, servers: 2},
+    {name: "MUtils Ultimate", image: "/images/icons/mutils500.png", kofi: "34a67861f1", has: perks.length, servers: 5, best: true},
+]
 
-    return <>
-        <Navbar current="/shop"/>
-        <TopScreen title="Shop"/>
-        <div className="main-part">
-            <div className="text-image-box scroller scroller-wait">
-                <div className="box-text">
-                    <div>
-                        MUtils is 100% community based and only survive through support from you!<br/>
-                        Despite ongoing server costs, we decided against a subscription system. That's why we are happy about every extra support to keep this project alive!<br/>
-                        Currently, MUtils is in BETA and some features may not be implemented at the current time. Enjoy!<br/>
-                        <b>▪ <Link className={"text-link"} href={"/premium"}>Read more about Premium</Link> ▪</b>
-                    </div>
-                </div>
-            </div>
-            <div className="display-grid-small">
-                <ShopItem name="MUtils Lite" image="/images/icons/mutils-lite.png" kofi="f018432bf2">
-                    <ShopItemPerk name="Lifetime MUtils Lite" is={1} desc="You will recieve a permanent MUtils-Lite licence for your account"/>
-                    <ShopItemPerk name="All Challenges" is={1} desc="Access to all Challenges in MChallenge"/>
-                    <ShopItemPerk name="All Map Tools" is={1} desc="Access to all commands and tools in MapTools"/>
-                    <ShopItemPerk name="Timer-Design Workshop" is={1} desc="Upload & download timer designs from the public workshop (MUtils-Timer)"/>
-                    <ShopItemPerk name="Auto Updater" is={1} desc="MUtils automaticly scans for updates and install them on restart"/>
-                    <ShopItemPerk name="MLog Upgrade" is={3} desc="More projects & higher traffic limits per guild & project in MLog"/>
-                    <ShopItemPerk name="Addon Highlighting" is={3} desc="Your published MUtils addons will be highlighted in the workshop & homepage"/>
-                    <ShopItemPerk name="Beta Content" is={3} desc="Use beta content that may or may not be published - Not always available"/>
-                    <ShopItemPerk name="Extra Support" is={3} desc="Most of all revenue flows directly in our servers - Thank you for all support!"/>
-
-                    <ShopItemPerk name="2 Servers" is={2} desc="You can activate Premium on two unique servers"/>
-                    <ShopItemPerk name="" is={4}/>
-                </ShopItem>
-                <ShopItem name="MUtils Ultimate" image="/images/icons/mutils500.png" kofi="34a67861f1">
-                    <ShopItemPerk name="Lifetime MUtils Lite" is={1} desc="You will recieve a permanent MUtils-Lite licence for your account"/>
-                    <ShopItemPerk name="All Challenges" is={1} desc="Access to all Challenges in MChallenge"/>
-                    <ShopItemPerk name="All Map Tools" is={1} desc="Access to all commands and tools in MapTools"/>
-                    <ShopItemPerk name="Timer-Design Workshop" is={1} desc="Upload & download timer designs from the public workshop (MUtils-Timer)"/>
-                    <ShopItemPerk name="Auto Updater" is={1} desc="MUtils automaticly scans for updates and install them on restart"/>
-                    <ShopItemPerk name="MLog Upgrade" is={1} desc="More projects & higher traffic limits per guild & project in MLog"/>
-                    <ShopItemPerk name="Addon Highlighting" is={1} desc="Your published MUtils addons will be highlighted in the workshop & homepage"/>
-                    <ShopItemPerk name="Beta Content" is={1} desc="Use beta content that may or may not be published - Not always available"/>
-                    <ShopItemPerk name="Extra Support" is={1} desc="Most of all revenue flows directly in our servers - Thank you for all support!"/>
-
-                    <ShopItemPerk name="5 Servers" is={2} desc="You can activate Premium on five unique servers"/>
-                    {/*<ShopItemPerk name="Single Player" is={2} desc="Use some MUtils features in single player via DataPacks or mods. Currently also usable without Premium"/>*/}
-                </ShopItem>
-                {/*<ShopItem name="Extra Support" image="/images/icons/mutils-extra.png" kofi="34a67861f1" isDono={true}>*/}
-                {/*    <ShopItemPerk name="Voluntary Donation" is={1} desc="Donations will not grant any extra perks but we appreciate any support <3"/>*/}
-                {/*    <ShopItemPerk name="Extra Support" is={1} desc="Most of all revenue flows directly in our servers - Thank you for all support!"/>*/}
-                {/*    <ShopItemPerk name="Leaderboard Entry" is={1} desc="All donations will be added to the supporter leaderboard. It's not a competition!"/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*    <ShopItemPerk name="" is={4}/>*/}
-                {/*</ShopItem>*/}
-            </div>
-        </div>
-        <Footer/>
-    </>
-}
-
-function ShopItem(props) {
-    function getText() {
-        if (props.isDono) return "Donation Page"
-        else return "Purchase Options"
-    }
-
-    function getTip() {
-        if (props.isDono) return "https://ko-fi.com/miraculixx/tip"
-        else return "https://ko-fi.com/s/" + props.kofi
-    }
-
-    return <div className="shop-item scroller scroller-wait">
-        <div className="display-title">{props.name}</div>
-        <img src={props.image} alt={"MUtils Icon"} className="shop-item-image"/>
-        <div className="shop-item-splitter">Content & Perks</div>
-        <div className="shop-perk-box">
-            {props.children}
-        </div>
-        <div className="shop-item-splitter">
-            <div>{getText()}</div>
-            <a href={getTip()} className="shop-item-button" target="_blank">
-                <img src={"/images/icons/kofi.svg"} alt="KoFi Icon" className="shop-item-indicator" style={{filter: 'invert(90%)'}}/>
-                <div className="shop-button-name">Ko-Fi</div>
-            </a>
-        </div>
+function Tier({tier}) {
+    return <div className={(tier.best ? "plate-success" : "plate") + " shop-item"}>
+        <h2 className="mc" style={{textAlign: "center", fontSize: 22}}>{tier.name}</h2>
+        <img src={tier.image} alt=""/>
+        <ul className="perks">
+            {perks.map(([name, desc], i) => <li key={name}>
+                <span className={"perk-mark " + (i < tier.has ? "yes" : "no")} aria-label={i < tier.has ? "Included" : "Not included"}>{i < tier.has ? "+" : "-"}</span>
+                <span>{name}<small>{desc}</small></span>
+            </li>)}
+            <li><span className="perk-mark count">{tier.servers}x</span><span>{tier.servers} servers<small>Activate Premium on {tier.servers} unique servers</small></span></li>
+            <li><span className="perk-mark count">1x</span><span>Singleplayer<small>Use Premium in singleplayer</small></span></li>
+        </ul>
+        <a className="btn primary" href={"https://ko-fi.com/s/" + tier.kofi} target="_blank" rel="noopener noreferrer">Buy on Ko-fi</a>
     </div>
 }
 
-function ShopItemPerk(props) {
-    function getIndicator() {
-        switch (props.is) {
-            case 1:
-                return <img src={"/images/svg/checkmark.svg"} alt={"Checkmark"} className="shop-item-indicator"
-                            style={{filter: 'invert(60%) sepia(61%) saturate(357%) hue-rotate(66deg) brightness(94%) contrast(89%)'}}/>
-            case 2:
-                return <img src={"/images/tags/Multiplayer.svg"} alt={"Multiplayer"} className="shop-item-indicator"
-                            style={{filter: 'invert(90%) sepia(27%) saturate(2686%) hue-rotate(334deg) brightness(92%) contrast(84%)'}}/>
-            case 3:
-                return <img src={"/images/svg/xmark.svg"} alt={"X-Mark"} className="shop-item-indicator"
-                            style={{filter: 'invert(27%) sepia(5%) saturate(442%) hue-rotate(169deg) brightness(93%) contrast(89%)'}}/>
-            case 4:
-                return <img src={"/images/svg/empty.svg"} alt={"Checkmark"} className="shop-item-indicator"/>
-        }
-    }
+export default function Shop() {
+    return <Layout title="Premium" description="Get MUtils Premium as a one time, lifetime purchase for every project: all challenges, the timer design workshop and more. How it works and how to get it free." feature="geode">
+        <section className="plate prose">
+            <h2 className="mc">Support MUtils</h2>
+            <p>MUtils is community based and survives through your support. Despite ongoing server costs we decided against
+                subscriptions: every offer is a one time, lifetime purchase. Premium covers server costs of about <b>191€ per year</b> plus <b>13€ per
+                year</b> for domains.</p>
+        </section>
+        <section className="row" style={{justifyContent: "center", gap: 32}}>
+            {tiers.map(t => <Tier key={t.name} tier={t}/>)}
+        </section>
 
-    function getTextBox() {
-        if (props.desc == null) {
-            return <div>
-                <span>{props.name}</span>
+        <section className="stack">
+            <h2 className="mc label">Questions</h2>
+            <div className="entries">
+                <Command open title="How does Premium work?">
+                    <ul>
+                        <li>All offers are <b>lifetime</b>, no subscriptions, and unlock <b>every</b> project.</li>
+                        <li>When you log in the first time (More → Log in), an account with a unique key is created. This key logs you in
+                            in game and only works with your Minecraft account.</li>
+                        <li>If your account has a server slot left, the server connects to your account automatically.</li>
+                    </ul>
+                    <p><Link href="/help">Log in guide</Link></p>
+                </Command>
+                <Command title="What do I unlock in MChallenge?">
+                    <ul>
+                        <li>Over 60 challenges with about 2 new ones per month</li>
+                        <li>Play new challenges 2 weeks earlier than everyone else</li>
+                        <li>Download addons in game without restarting the server</li>
+                        <li>Upload your own addons and get highlighted in the <Link href="/ch/addons">addons list</Link></li>
+                    </ul>
+                </Command>
+                <Command title="Can I get Premium for free?">
+                    <ul>
+                        <li>We regularly run <b>giveaways</b> on our <a href="https://dc.mutils.net" target="_blank" rel="noopener noreferrer">Discord server</a>.</li>
+                        <li>All <b>server boosters</b> get Premium. We may remove this offer if it gets overused.</li>
+                        <li>Translators receive free Premium, read more <a href="https://github.com/MUtils-MC/Translations" target="_blank" rel="noopener noreferrer">here</a>.</li>
+                    </ul>
+                </Command>
             </div>
-        } else {
-            return <Popup trigger={open => (
-                <span>{props.name}</span>
-            )}
-                          position="top center"
-                          on={['hover', 'focus']}
-                          closeOnDocumentClick
-                          contentStyle={{textAlign: "center"}}>
-                <span>{props.desc}</span>
-            </Popup>
-        }
-    }
-
-    return <div className="shop-item-perk">
-        {getIndicator()}
-        {getTextBox()}
-    </div>
+        </section>
+    </Layout>
 }
-
-export default Shop
